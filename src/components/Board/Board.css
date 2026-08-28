@@ -1,0 +1,119 @@
+.board-container {
+  width: 100%;
+  max-width: 500px; /* limit max size for mobile */
+  aspect-ratio: 1 / 1;
+  background-color: var(--board-bg);
+  border-radius: 8px;
+  box-shadow: var(--shadow-md);
+  position: relative;
+  padding: 4%; /* Some padding around the grid */
+  box-sizing: border-box;
+  /* Add a subtle wood grain effect or gradient */
+  background-image: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(0,0,0,0.05) 100%);
+  border: 1px solid rgba(0,0,0,0.1);
+  touch-action: none;
+}
+
+.board {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.board-line {
+  position: absolute;
+  background-color: var(--board-line);
+}
+
+.board-line.horizontal {
+  height: 1.5px;
+  transform: translateY(-50%);
+}
+
+.board-line.vertical {
+  width: 1.5px;
+  transform: translateX(-50%);
+}
+
+.star-point {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background-color: var(--board-line);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.intersections {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.intersection {
+  position: absolute;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+/* Hover effect for empty intersection */
+.intersection:hover:empty::after {
+  content: '';
+  width: 90%;
+  height: 90%;
+  border-radius: 50%;
+  background-color: rgba(0, 0, 0, 0.1);
+  display: block;
+}
+
+.stone {
+  width: 96%;
+  height: 96%;
+  border-radius: 50%;
+  position: relative;
+  box-shadow: 1px 2px 4px rgba(0,0,0,0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Stone drop animation */
+@keyframes placeStone {
+  0% { transform: scale(1.2) translateY(-10px); opacity: 0; }
+  100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+.stone:not(.simulated) {
+  animation: placeStone 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.stone.black {
+  background: radial-gradient(circle at 30% 30%, #555 0%, #111 60%, #000 100%);
+}
+
+.stone.white {
+  background: radial-gradient(circle at 30% 30%, #fff 0%, #e0e0e0 60%, #ccc 100%);
+  box-shadow: 1px 2px 4px rgba(0,0,0,0.2);
+}
+
+.stone.simulated {
+  opacity: 0.6;
+}
+
+.last-move-marker {
+  width: 25%;
+  height: 25%;
+  border-radius: 50%;
+  background-color: rgba(220, 50, 50, 0.8);
+  box-shadow: 0 0 4px rgba(255,255,255,0.5);
+}
+
+.stone.white .last-move-marker {
+  background-color: rgba(220, 50, 50, 0.6);
+}
